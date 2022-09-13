@@ -64,4 +64,4 @@ class ExpandDimsOp:
 
 这里的转换就是对应的修改输入或者Attreibute了。
 
-其它的转换都是类似的。
+其它的转换都是类似的。支持了新的op之后我们可以在[这里](https://github.com/Oneflow-Inc/oneflow_convert/blob/main/docs/oneflow2onnx/op_list.md) 更新op列表。
