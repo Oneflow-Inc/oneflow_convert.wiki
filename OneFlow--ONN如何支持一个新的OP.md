@@ -19,7 +19,7 @@ def __init__(
 
 接下来我们看几个转换的例子：
 
-- HardSwish的转换。
+HardSwish的转换：
 
 ```python
 @flow_op("hardswish", onnx_op="HardSwish")
@@ -41,6 +41,8 @@ class HardSwish:
 ```
 
 这里的Version1和Version14和ONNX的Opset Version对应，我们可以在ONNX的[官方文档](https://github.com/onnx/onnx/blob/main/docs/Operators.md)看到每个ONNX Op有哪些版本以及每个版本的语意变化。例如对于下面的Unsqueeze来说，在Version 1时axis是一个Scalar Tensor，而在Version 13时则是Attribute，这是为了兼容各种深度学习框架的补丁。由于ONNX没有HardSwish这个Op，所以我们可以用x * hard_sigmoid(x) 的公式来完成转换，具体的过程就是创建HardSigmoid Op取名node1，然后删除当前的Op并创建一个Mul Op完成node1和输入x的相乘。
+
+Unqueeze的转换：
 
 ```python
 @flow_op("expand_dims", "Unsqueeze")
